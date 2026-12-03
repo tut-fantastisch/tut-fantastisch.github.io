@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>interactive tools by Ella</title>
+<meta name="description" content="Інтерактивні тренажери з німецької – зокрема адвент-календар «Hinter dem Türchen».">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hinter dem Türchen – Adventskalender für Deutschlernende">
+<meta property="og:description" content="Jeden Tag ein Türchen: Hörgeschichten, Mini-Comics, Rätsel und Weihnachten auf Deutsch. Niveau A2–B1. Türchen 1–3 kostenlos.">
+<meta property="og:url" content="https://tut-fantastisch.github.io/">
+<meta property="og:image" content="https://tut-fantastisch.github.io/adventskalender/og-adventskalender.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#24170e">
+<link rel="icon" type="image/png" href="/adventskalender/favicon-32.png">
+<script>
+/* Zurück von der Zahlung (WayForPay) oder offene Bestellung → sofort zum Kalender */
+(function(){
+  var target = '/adventskalender/';
+  var pending = null;
+  try { pending = localStorage.getItem('dtfh-pending'); } catch (e) {}
+  var fromPay = /wayforpay/i.test(document.referrer || '');
+  if (pending || fromPay) { location.replace(target); }
+})();
+</script>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%}
+  body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:18px;padding:24px 16px 18px;
+    font-family:Georgia,'Times New Roman',serif;color:#3b2a1a;
+    background:radial-gradient(ellipse 70% 45% at 50% 22%,rgba(255,196,120,.17),transparent 70%),linear-gradient(#3b2718,#1d120a)}
+  .mark{color:#e8c56f;font-size:1rem;letter-spacing:.08em;margin-top:auto}
+  .card{width:min(440px,100%);background:#efe0bc;border-radius:3px;padding:22px 20px 24px;text-align:center;
+    box-shadow:0 0 0 1px #c9b386,0 24px 60px rgba(0,0,0,.55);position:relative}
+  .card::before{content:"";position:absolute;inset:9px;border:2px solid #9c2f2a;outline:1px solid #c99a3e;outline-offset:3px;pointer-events:none}
+  img{display:block;width:100%;height:auto;border-radius:2px;margin:6px 0 14px;box-shadow:0 0 0 1px rgba(156,47,42,.35)}
+  h1{font-weight:400;font-size:1.6rem;color:#6e1f1b;margin:0 0 6px}
+  p{margin:.4em 0 1em;font-size:1rem;line-height:1.5}
+  a.btn{display:inline-block;background:#9c2f2a;color:#f7e7c0;text-decoration:none;padding:.7em 1.3em;border-radius:2px;font-size:1.05rem;box-shadow:0 2px 0 #6e1f1b}
+  footer{color:#b9b2a2;font-size:.9rem;text-align:center;margin-top:auto;padding-top:24px}
+  footer a{color:#e8c56f}
+</style>
+</head>
+<body>
+  <span class="mark">🫰 DTFH</span>
+  <main class="card">
+    <img src="/adventskalender/og-adventskalender.png" alt="Hinter dem Türchen – Adventskalender für Deutschlernende" width="1200" height="630">
+    <h1>Hinter dem Türchen</h1>
+    <p>Адвент-календар для тих, хто вивчає німецьку (A2–B1): щодня нове віконце до Святвечора.</p>
+    <a class="btn" href="/adventskalender/">✦ Відкрити календар</a>
+  </main>
+  <footer>© 2026 interactive tools by Ella · <a href="https://www.threads.com/@tut_fantastisch" rel="noopener">@tut_fantastisch</a></footer>
+</body>
+</html>
